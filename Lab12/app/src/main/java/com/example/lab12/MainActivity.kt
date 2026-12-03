@@ -20,15 +20,12 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // 為按鈕設定監聽器
-        findViewById<Button>(R.id.btnStart).setOnClickListener {
-            // 使用 startService() 方法啟動 Service
+        val btnStart = findViewById<Button>(R.id.btnStart)
+        btnStart.setOnClickListener {
+            // 停用按鈕防止快速連點重複啟動 Service
+            btnStart.isEnabled = false
             startService(Intent(this, MyService::class.java))
-            // 顯示 Toast 訊息
-            Toast.makeText(
-                this, "啟動Service", Toast.LENGTH_SHORT
-            ).show()
-            // 關閉Activity
+            Toast.makeText(this, "啟動Service", Toast.LENGTH_SHORT).show()
             finish()
         }
     }
